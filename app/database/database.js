@@ -1,9 +1,15 @@
 const { Sequelize } = require('sequelize');
-require('dotenv').config();
+const { DATABASE_URL, NODE_ENV } = require('../config/env');
 
-const sequelize = new Sequelize(process.env.DATABASE_URL, {
-    logging: false,
-    dialect: 'mysql'
+const sequelize = new Sequelize(DATABASE_URL, {
+    logging: NODE_ENV !== 'production',
+    dialect: 'mysql',
+    define: {
+        timestamps: true,
+        underscored: true,
+        createdAt: 'created_at',
+        updatedAt: 'modified_at'
+    }
 });
 
 (async () => {
